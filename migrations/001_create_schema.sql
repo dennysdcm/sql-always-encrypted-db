@@ -1,0 +1,18 @@
+CREATE DATABASE SecurePaymentsDb;
+GO
+
+USE SecurePaymentsDb;
+GO
+
+CREATE SCHEMA payments AUTHORIZATION dbo;
+GO
+
+CREATE TABLE payments.Customers
+(
+    CustomerId INT IDENTITY PRIMARY KEY,
+    FullName NVARCHAR(200) NOT NULL,
+    NationalId NVARCHAR(200) NOT NULL,
+    CreditCardNo NVARCHAR(200) NOT NULL,
+    CreatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME()
+);
+GO
